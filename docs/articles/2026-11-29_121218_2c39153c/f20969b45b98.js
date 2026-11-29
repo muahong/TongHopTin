@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["f20969b45b98"] = "<div> <figure>   \n</figure>\n<p>Đây là lần đầu tiên Nhà máy Z125 giới thiệu xe tăng T-1 tại một triển lãm quốc phòng quốc tế, là dịp để mở rộng cơ hội hợp tác, góp phần phát triển công nghiệp quốc phòng Việt Nam.</p> <div> <a href=\"https://nhandan.vn/tac-gia/nguyen-hong-quan-1830.html\" title=\"Nguyễn Hồng Quân\">Nguyễn Hồng Quân</a> </div>  </div>";
