@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["3b675e41053b"] = "<div> <p>Nhận lời mời của Thủ tướng Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam Lê Minh Hưng, Thủ tướng Cộng hòa <a href=\"https://nhandan.vn/chu-de/viet-nam-singapore-704609.html\">Singapore</a> Lawrence Wong sẽ thăm làm việc tại Việt Nam ngày 3/12/2026.</p> <div> <p>HÒA AN</p> </div>  </div>";

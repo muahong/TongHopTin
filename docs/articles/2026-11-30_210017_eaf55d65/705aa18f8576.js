@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["705aa18f8576"] = "<div> <p>Chiều 30/11, bà Đào Thị Bích Thủy, Phu nhân Thủ tướng Lê Minh Hưng cùng bà Nettis Napat, Phu nhân Thủ tướng Cộng hòa Vanuatu đã đến thăm Trung tâm Giao lưu văn hóa phố cổ Hà Nội tại số 50 Đào Duy Từ, Hà Nội./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["9d377401f306"] = "<div> <p>Làm việc với Ủy ban Quốc gia APEC 2027 và Ban Thường vụ Tỉnh ủy An Giang, Tổng Bí thư, Chủ tịch nước Tô Lâm yêu cầu chuẩn bị nội dung xứng tầm vai trò chủ nhà, đẩy nhanh tiến độ các công trình phục vụ Tuần lễ Cấp cao APEC 2027; đồng thời chú trọng khai thác hiệu quả các công trình sau APEC, đưa Phú Quốc trở thành điểm đến thường xuyên của các sự kiện quốc tế./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

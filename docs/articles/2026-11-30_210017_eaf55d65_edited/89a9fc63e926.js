@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["89a9fc63e926"] = "<div> <figure>   \n</figure>\n<p>Trước đó, trên cao tốc Vân Phong - Nha Trang (hướng Nam - Bắc), đoạn gần khu vực trạm dừng nghỉ xuất hiện hai biển báo hạn chế tốc độ 70km/giờ và 50km/giờ đặt cách nhau 5m, khiến tài xế khó giảm tốc kịp thời từ 90km/giờ. Sau phản ánh, cơ quan chức năng đã tháo dỡ biển báo 50km/giờ, giữ lại biển 70km/giờ.</p> <div> <p>MINH TRIẾT</p> </div>  </div>";
