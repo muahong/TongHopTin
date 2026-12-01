@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["b209a2e7e4fc"] = "<div> <figure>   \n</figure>\n<p>Góp ý dự thảo Quyết định phê duyệt Chương trình hành động chuyển đổi năng lượng xanh, giảm phát thải khí nhà kính trong giao thông vận tải, Bộ Tài chính đề nghị làm rõ chính sách hỗ trợ tài chính đối với doanh nghiệp vận tải, nhất là xe buýt công cộng và người dân chuyển đổi phương tiện.</p> <div> <p>MAI LOAN</p> </div>  </div>";
