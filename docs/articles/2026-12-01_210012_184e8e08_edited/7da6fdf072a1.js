@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["7da6fdf072a1"] = "<div> <p> Tổng Bí thư, Chủ tịch nước Tô Lâm đã gửi điện mừng tới Tổng thống Nicusor Dan; Thủ tướng Chính phủ Lê Minh Hưng đã gửi điện mừng tới Thủ tướng Luca Niculescu; Chủ tịch Quốc hội Trần Thanh Mẫn đã gửi điện mừng tới Chủ tịch Thượng viện Mircea Abrudean và Chủ tịch Hạ viện Sorin Grindeanu.</p> <p>Cùng ngày, Bộ trưởng Bộ Ngoại giao Lê Hoài Trung đã gửi điện mừng tới Bộ trưởng Ngoại giao Dănut Neculăescu.</p>   <div> MINH DUY </div>  </div>";

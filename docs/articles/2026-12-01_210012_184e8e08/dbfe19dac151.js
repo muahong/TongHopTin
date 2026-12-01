@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["dbfe19dac151"] = "<div> <figure>   \n</figure>\n<p>Do ngày 1/1 dương lịch năm 2027 rơi vào thứ Sáu, liền kề hai ngày nghỉ cuối tuần nên với cán bộ, công chức, viên chức, người lao động làm việc tại các doanh nghiệp áp dụng theo chế độ nghỉ thứ Bảy và Chủ nhật sẽ có ba ngày nghỉ liên tiếp từ thứ Sáu (ngày 1/1) đến hết Chủ nhật (3/1/2027).</p> <div> <p>MAI LOAN</p> </div>  </div>";

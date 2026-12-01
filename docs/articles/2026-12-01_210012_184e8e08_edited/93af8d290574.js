@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["93af8d290574"] = "<div> <figure>   \n</figure>\n<p>Các địa phương được yêu cầu rà soát kế hoạch đầu tư công trung hạn giai đoạn 2026-2030 để bố trí vốn; đồng thời hoàn thiện quy hoạch các trung tâm logistics, khu chế biến, dịch vụ, du lịch, đô thị và công nghiệp dọc tuyến, tại các nút giao nhằm phát huy hiệu quả đầu tư.</p> <div> <p>MAI LOAN</p> </div>  </div>";
