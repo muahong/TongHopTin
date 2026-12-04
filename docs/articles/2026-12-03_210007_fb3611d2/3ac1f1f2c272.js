@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["3ac1f1f2c272"] = "<div> <figure>   \n</figure>\n<p>Kinh nghiệm quốc tế cho thấy công chức trong kỷ nguyên AI không chỉ cần kỹ năng sử dụng công nghệ, mà còn phải có năng lực phân tích dữ liệu, tư duy phản biện, hiểu biết về đạo đức và trách nhiệm pháp lý trong thực thi công vụ.</p> <div> <p>BÙI ĐỨC</p> </div>  </div>";

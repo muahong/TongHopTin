@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["3f1f72a0cc1d"] = "<div> <figure>   \n</figure>\n<p>Cục Đường bộ Việt Nam cho biết: Việc điều chỉnh giá dịch vụ sử dụng đường bộ đối với các tuyến cao tốc được thực hiện theo các điều khoản đã được quy định cụ thể trong hợp đồng ký kết giữa cơ quản lý nhà nước với doanh nghiệp quản lý, khai thác tuyến cao tốc. Vì vậy, việc điều chỉnh này đều nằm theo đúng lộ trình.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";

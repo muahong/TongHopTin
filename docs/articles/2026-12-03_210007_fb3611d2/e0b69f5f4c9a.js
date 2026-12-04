@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["e0b69f5f4c9a"] = "<div> <figure>   \n</figure>\n<p>Theo Sở Xây dựng, giao thông trên trục Giải Phóng - Ngọc Hồi (quốc lộ 1) thường xuyên ùn tắc, trong khi đó 2 bến xe lớn là Giáp Bát và Nước Ngầm đều phải thu hồi một phần diện tích lần lượt khoảng 1.600m2 và 4.000m2 để phục vụ dự án mở rộng quốc lộ 1 khiến công suất khai thác giảm 20-23%.</p> <div> <p>NGUYỄN THÚY</p> </div>  </div>";
