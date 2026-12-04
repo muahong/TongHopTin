@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["89615deb924d"] = "<div> <p>Không chỉ góp phần thu hút dòng vốn quốc tế, VSIP còn thúc đẩy phát triển hạ tầng, chuyển dịch cơ cấu kinh tế địa phương và nâng cao chất lượng nguồn nhân lực.</p>\n<p>Đáng chú ý, Singapore tiếp tục là đối tác đầu tư lớn nhất vào Việt Nam trong 9 tháng năm 2026, với gần 12,85 tỷ USD vốn đăng ký, tăng 86% so với cùng kỳ; nâng tổng vốn đăng ký lũy kế lên hơn 101,5 tỷ USD./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

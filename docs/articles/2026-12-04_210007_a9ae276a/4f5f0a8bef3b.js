@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["4f5f0a8bef3b"] = "<div> <p>Ngày 4/11, Bộ Ngoại giao ra thông cáo như sau:</p>\n<p>Nhận lời mời của Tổng Bí thư Ban Chấp hành Trung ương Đảng Cộng sản Việt Nam, Chủ tịch nước Cộng hòa xã hội chủ nghĩa Việt Nam Tô Lâm, Tổng thống Cộng hòa Tajikistan Emomali Rahmon sẽ <a href=\"https://nhandan.vn/tu-khoa/thamchinhthuc-tag46595.html\">thăm chính thức</a> Việt Nam từ ngày 8 đến 10/12.</p> <div> <p>HÒA AN</p> </div>  </div>";
