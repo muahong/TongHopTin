@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["ed2cbf1dc6f8"] = "<div> <figure>   \n</figure>\n<p>Trong đó, thu nội địa đạt hơn 2.303 nghìn tỷ đồng, chiếm 86,2% tổng thu; thu từ dầu thô đạt 64,3 nghìn tỷ đồng, tăng 45,9%; thu cân đối ngân sách từ hoạt động xuất, nhập khẩu đạt 299,5 nghìn tỷ đồng.</p>\n<p>Đáng chú ý, kết quả thu ngân sách vượt dự toán trong bối cảnh Nhà nước tiếp tục thực hiện nhiều chính sách miễn, giảm, gia hạn thuế, phí và tiền thuê đất nhằm hỗ trợ doanh nghiệp, người dân.</p> <div> <p>PV</p> </div>  </div>";
