@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["d4116e69ff80"] = "<div> <figure>   \n</figure>\n<p>Thông qua hệ thống dữ liệu, Chủ tịch UBND cấp xã có thể chủ động nắm bắt, đánh giá tình hình, nhận diện những nguy cơ tiềm ẩn, từ đó triển khai các giải pháp phù hợp với đặc điểm từng địa bàn nhằm hạn chế vi phạm, phòng ngừa, kiềm chế và kéo giảm tai nạn giao thông ngay từ cơ sở.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";
