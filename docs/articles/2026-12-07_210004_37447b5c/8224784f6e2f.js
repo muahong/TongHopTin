@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["8224784f6e2f"] = "<div> <p>Thông tin với báo giới, Thủ tướng Lê Minh Hưng và Thủ tướng Cộng hòa Séc Andrej Babis cho biết hai bên cam kết phối hợp chặt chẽ để thúc đẩy thực thi có hiệu quả Hiệp định thương mại tự do Việt Nam-EU, phấn đấu nâng kim ngạch thương mại song phương sớm đạt 5 tỷ USD./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

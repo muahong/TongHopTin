@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["4728429eecdd"] = "<div> <p>Phát biểu tại Diễn đàn Doanh nghiệp Việt Nam-Cộng hòa Séc, Thủ tướng Lê Minh Hưng nhấn mạnh hai bên cần tăng cường kết nối thị trường, huy động các nguồn lực tài chính, thúc đẩy thương mại hai chiều theo hướng cùng có lợi, cân bằng và bền vững./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

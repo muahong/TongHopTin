@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["b644bb17fccd"] = "<div>\n<p>Sự kiện quy tụ hơn 200 bạn trẻ khoác Việt phục cổ truyền trình diễn tại Công viên Bờ sông Sài Gòn (TPHCM), mang đến không gian văn hóa đặc sắc. Những bộ trang phục với kiểu dáng, màu sắc và hoa văn riêng góp phần tôn vinh nét đẹp truyền thống, lan tỏa tình yêu di sản trong giới trẻ.<br/> </p>\n</div>";

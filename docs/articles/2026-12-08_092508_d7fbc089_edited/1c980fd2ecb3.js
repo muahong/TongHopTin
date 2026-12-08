@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["1c980fd2ecb3"] = "<div> <figure>   \n</figure>\n<p>Theo đề xuất, thành phố hỗ trợ 100% giá vé cho hành khách sử dụng <a href=\"https://nhandan.vn/video-luong-hanh-khach-tang-ki-luc-sau-khi-mien-phi-ve-xe-buyt-o-tp-ho-chi-minh-post975633.html\">xe buýt nội tỉnh</a> có điểm đầu, điểm cuối và lộ trình trên địa bàn, từ ngày 1/1 đến hết 31/12/2027.</p> <div> <p>MAI LOAN</p> </div>  </div>";
