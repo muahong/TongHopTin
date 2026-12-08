@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["31aeac96b939"] = "<div> <p>Bản tin podcasts ngày 8-12 của Báo Sài Gòn Giải phóng có các thông tin đáng chú ý sau: Điều đặc biệt tại Triển lãm Quốc phòng Việt Nam 2026; HĐND sẽ xem xét nhiều vấn đề quan trọng; Phường Vũng Tàu sắp có công viên mới rộng hơn 13.200m²; Bắc Bộ chuyển rét, có nơi dưới 15 độ C; Hà Nội: Nút giao Phạm Tu - đường 70 đang gấp rút thi công, nhiều hạng mục dần hoàn thiện...</p> <div> NHÃ CHÂN (Tổng hợp) </div>  </div>";
