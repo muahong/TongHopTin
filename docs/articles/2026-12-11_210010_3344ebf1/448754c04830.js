@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["448754c04830"] = "<div> <figure>   \n</figure>\n<p>Chuyến công tác của Tổng Bí thư, Chủ tịch nước Tô Lâm khẳng định vai trò, vị thế và trách nhiệm của Việt Nam trong giải quyết các vấn đề chung của cộng đồng quốc tế; góp phần thúc đẩy hợp tác kinh tế, thương mại, đầu tư, khoa học-công nghệ và đổi mới sáng tạo, tạo thêm động lực cho tăng trưởng kinh tế toàn cầu.</p> <div> <p>LÊ CHÍ - HOÀNG HÀ - NGUYỄN THÚY</p> </div>  </div>";

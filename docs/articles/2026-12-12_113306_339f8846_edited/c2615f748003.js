@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["c2615f748003"] = "<div> <p>Chủ tịch Quốc hội Trần Thanh Mẫn và Chủ tịch Hội đồng Liên bang Nga Valentina Matviyenko nhất trí thúc đẩy hợp tác nghị viện, triển khai hiệu quả các thỏa thuận cấp cao, góp phần làm sâu sắc hơn quan hệ Đối tác Chiến lược Toàn diện Việt Nam-Nga./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
