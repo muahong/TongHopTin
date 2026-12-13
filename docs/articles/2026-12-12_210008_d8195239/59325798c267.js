@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["59325798c267"] = "<div> <figure>   \n</figure>\n<p>Theo Ngân hàng Nhà nước, quy định bổ sung nhằm xử lý các tài khoản thanh toán không hoạt động trong thời gian dài và tài khoản “rác”. Việc rà soát, đóng các tài khoản này có thể góp phần hạn chế nguy cơ bị lợi dụng để nhận, chuyển tiền liên quan đến lừa đảo trực tuyến.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";
