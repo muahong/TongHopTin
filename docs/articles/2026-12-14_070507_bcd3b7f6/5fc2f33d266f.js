@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["5fc2f33d266f"] = "<div> <figure>   \n</figure>\n<p>Tính đến ngày 7/12, thành phố Đà Nẵng đã rà soát, xử lý hơn 4.200 cơ sở nhà, đất công, gồm hơn 4.000 cơ sở thuộc thành phố quản lý, còn lại là số cơ sở do các cơ quan Trung ương chuyển giao. Trong số này, hơn 3.000 cơ sở được bố trí làm trụ sở làm việc của các cơ quan, đơn vị; số còn lại được chuyển đổi công năng phục vụ y tế, giáo dục, văn hóa, thể thao và mục đích công cộng.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";
