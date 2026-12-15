@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["9fa1065774af"] = "<div> <p>Sáng 15/12, tại Trụ sở Văn phòng Trung ương Đảng đã diễn ra Hội nghị tổng kết năm 2026, triển khai nhiệm vụ năm 2027 của Đảng bộ các cơ quan Đảng Trung ương.</p>\n<p>Đồng chí Trần Cẩm Tú, Ủy viên Bộ Chính trị, Thường trực Ban Bí thư, Bí thư Đảng ủy các cơ quan Đảng Trung ương chủ trì Hội nghị./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
