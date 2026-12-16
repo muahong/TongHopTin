@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["bd85b90cf9a1"] = "<div> <figure>   \n</figure>\n<p>Hiệp định Thương mại đối ứng, công bằng và cân bằng Việt Nam-Hoa Kỳ hướng tới mở rộng cơ hội hợp tác, thiết lập khuôn khổ thương mại và đầu tư ổn định, lâu dài, bảo đảm lợi ích chính đáng của người dân, doanh nghiệp và nhà đầu tư hai nước.</p>\n<p>Sau khi ký Tuyên bố chung, hai bên sẽ tiến hành các thủ tục trong nước để chuẩn bị ký kết và thực thi Hiệp định.</p> <div> <p>LINH SAN</p> </div>  </div>";
