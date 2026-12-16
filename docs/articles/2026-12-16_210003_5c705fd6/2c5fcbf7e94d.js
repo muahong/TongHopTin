@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["2c5fcbf7e94d"] = "<div> <figure>   \n</figure>\n<p>Trong mùa khô 2026-2027, nguy cơ cháy rừng có thể gia tăng nối tiếp tại nhiều khu vực. Trong đó, nguy cơ cháy cao tập trung ở rừng khộp, rừng thông, rừng trồng tại Cao nguyên Trung Bộ, Duyên hải Nam Trung Bộ và Đông Nam Bộ; rừng tràm tại đồng bằng sông Cửu Long.</p> <div> <p>CAO HIẾU</p> </div>  </div>";

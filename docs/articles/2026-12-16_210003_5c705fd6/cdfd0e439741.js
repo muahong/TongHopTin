@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["cdfd0e439741"] = "<div>\n<p>Từ những trang sách nói mở ra thế giới tri thức cho <a href=\"https://vietnamnet.vn/nguoi-khiem-thi-tag1421301843321887618.html\">người khiếm thị</a>, đến những lớp học thủ công 0 đồng ấm áp tình người - tất cả đang cùng viết nên câu chuyện đẹp về sự đồng cảm và tinh thần không để ai bị bỏ lại phía sau.</p>\n</div>";
