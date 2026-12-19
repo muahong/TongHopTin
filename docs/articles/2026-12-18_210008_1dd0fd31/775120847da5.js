@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["775120847da5"] = "<div> <figure>   \n</figure>\n<p>Theo dự thảo Nghị quyết về nâng cao chất lượng bữa ăn ca giai đoạn 2026-2031 của Tổng Liên đoàn Lao động Việt Nam, mức sàn được đề xuất tại vùng I là 35.000 đồng mỗi suất; vùng II là 30.000 đồng; vùng III là 28.000 đồng và vùng IV là 25.000 đồng.</p> <div> <p>CAO HIẾU</p> </div>  </div>";

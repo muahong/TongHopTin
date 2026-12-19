@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["34a6b5a1e73f"] = "<div> <p>Từ những chỉ đạo ngay đầu nhiệm kỳ của tân Thống đốc Ngân hàng Nhà nước đến hàng loạt giải pháp hỗ trợ thanh khoản, điều chỉnh cơ chế tín dụng, ngành ngân hàng đã triển khai nhiều biện pháp nhằm đưa mặt bằng lãi suất đi xuống. Những nỗ lực này đã mang lại kết quả như thế nào?</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

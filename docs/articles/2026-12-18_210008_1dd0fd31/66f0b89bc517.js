@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["66f0b89bc517"] = "<div> <figure> <img alt=\"Điện lực Gia Định: Thông báo gián đoạn cung cấp điện theo kế hoạch\" src=\"https://image.sggp.org.vn/w1000/Uploaded/2026/ykugpivp/2024_09_23/tb-cat-dien-9080.png.webp\"/> </figure>  <p><b>+ </b><b>Thứ Ba 29/12/26</b>: N19RD - Mất điện một phần đường Số 38; đường Số 45; hẻm số 965 Quang Trung và Chung cư Khang Gia, Phường An Hội Tây, TPHCM. Thời gian từ 10g00 đến 15g00.</p> <div> PC Gia Định </div>  </div>";
