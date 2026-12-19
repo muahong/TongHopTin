@@ -70,6 +70,8 @@ The backup includes `output/`, `docs/` and crawler logs: timestamped HTML/Markdo
 
 `run.bat` pushes backup packs on every new run, even after a collection error. The manual GitHub workflow uses a write deploy key restricted to the archive repository, saved as `ARCHIVE_DEPLOY_KEY`. Scheduled Actions remain disabled to preserve the existing minutes policy. Local scheduling is described above. Concurrent archive pushes fail safely and require reconciliation; no automatic history rewrite is allowed.
 
+The public website is deployed by `.github/workflows/pages.yml`, not by Pages building `docs/` from the branch: `docs/` holds every historical edition and is far above the 1 GB Pages limit. The workflow uses a blob-less sparse checkout and `scripts/build_pages_site.py` to publish only `docs/index.html`, the article sidecars it names and the images it shows. Older snapshots stay in Git and the private archive but are not served on chuyenhay.com. Settings > Pages > Source must be "GitHub Actions".
+
 All historical output and published dependencies are retained. `python scripts/export_html_history.py` exports historical Git-published HTML and its SHA-256 manifest. `python scripts/repair_archives.py` repairs older lazy-body archives. Never delete old sidecars merely to save space; monitor both repository and Pages storage as history grows.
 
 ## Verification

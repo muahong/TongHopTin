@@ -1,0 +1,68 @@
+name: Deploy website
+
+# docs/ keeps every historical edition and is far above the 1 GB GitHub Pages
+# limit, so Pages is published from this workflow instead of "deploy from a
+# branch". It deploys only the current edition: docs/index.html, the article
+# sidecars it names and the images it shows. Nothing in the repository is
+# deleted. Requires Settings > Pages > Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/index.html'
+      - 'docs/CNAME'
+      - 'scripts/build_pages_site.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Blob-less, sparse checkout: the full docs/ tree is ~17 GB.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/index.html
+            /docs/CNAME
+            /docs/.nojekyll
+            /scripts/build_pages_site.py
+
+      - name: Check out only the files the current edition uses
+        run: |
+          python3 scripts/build_pages_site.py list > "$RUNNER_TEMP/site-paths.txt"
+          wc -l < "$RUNNER_TEMP/site-paths.txt"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/site-paths.txt"
+
+      - name: Build site
+        run: python3 scripts/build_pages_site.py copy _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
