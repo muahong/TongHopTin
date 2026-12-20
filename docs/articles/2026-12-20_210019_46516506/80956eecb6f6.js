@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["80956eecb6f6"] = "<div> <p>Chủ tịch Quốc hội nhất trí với mục tiêu tăng trưởng GRDP mà tỉnh đề ra cho năm 2027 là 11%, nhấn mạnh đây phải là mệnh lệnh hành động chứ không chỉ là khẩu hiệu; đề nghị tỉnh xây dựng kịch bản tăng trưởng cụ thể, có phương án dự phòng, triển khai quyết liệt, đồng bộ các nhiệm vụ ngay từ quý I; giao chỉ tiêu tăng trưởng đến từng quý, từng ngành, từng dự án./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
