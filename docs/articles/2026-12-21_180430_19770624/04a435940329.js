@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["04a435940329"] = "<div> <figure>   \n</figure>\n<p>Theo Cục Thống kê, GDP quý III năm 2026 tăng 9,95% so với cùng kỳ năm trước. Đáng chú ý, tổng kim ngạch xuất nhập khẩu lần đầu tiên vượt 1.100 tỷ USD. Đến hết tháng 11, vốn FDI thực hiện đạt 26,8 tỷ USD, tăng 13,6%, mức cao nhất trong 5 năm gần đây. Đầu tư công tiếp tục là động lực quan trọng. Đến ngày 10/12, cả nước giải ngân gần 842 nghìn tỷ đồng, đạt 86,9% kế hoạch Thủ tướng Chính phủ giao.</p> <div> <p>PV</p> </div>  </div>";
