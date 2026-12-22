@@ -6,14 +6,12 @@ name: Deploy website
 # sidecars it names and the images it shows. Nothing in the repository is
 # deleted. Requires Settings > Pages > Source: "GitHub Actions".
 
+# No `paths:` filter on purpose: GitHub only checks the first 300 changed
+# files of a push against it, and a daily edition changes far more files, so
+# docs/index.html was often missed and the site was not redeployed.
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/index.html'
-      - 'docs/CNAME'
-      - 'scripts/build_pages_site.py'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
