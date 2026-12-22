@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["3871c9deeba9"] = "<div> <p>Thủ tướng Lê Minh Hưng hoan nghênh đồng chí Vương Hộ Ninh thăm Việt Nam, thể hiện tình cảm hữu nghị gắn bó và sự coi trọng của Đảng, Nhà nước và nhân dân Trung Quốc đối với quan hệ Việt Nam-Trung Quốc./. <br/></p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

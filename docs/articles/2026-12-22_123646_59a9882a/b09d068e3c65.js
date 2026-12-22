@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["b09d068e3c65"] = "<div> <p>Podcast tin quốc tế 22-12 Có các thông tin đáng chú ý sau: Hội đồng Bảo an đề cử Tổng Thư ký Liên hợp quốc tạm quyền; Quốc hội Mỹ thông qua dự luật siết kiểm soát xuất khẩu chip AI; Pháp đề xuất thành lập phái bộ đa quốc gia mới tại Lebanon...</p> <div> HÀ TRANG - NHÃ CHÂN </div>  </div>";

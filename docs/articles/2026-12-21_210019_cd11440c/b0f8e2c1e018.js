@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["b0f8e2c1e018"] = "<div> <p>Sáng 21/12, tại Hà Nội, phát biểu tại Lễ kỷ niệm 60 năm truyền thống và trao danh hiệu Anh hùng Lao động cho Trường Trung học Phổ thông Chuyên Đại học Sư phạm, Tổng Bí thư, Chủ tịch nước Tô Lâm đề nghị đơn vị nghiên cứu xây dựng mạng lưới trường chuyên trọng điểm quốc gia, tiên phong trong phát hiện, bồi dưỡng nhân tài, đổi mới giáo dục và quản trị nhà trường./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
