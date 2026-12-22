@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["647045ccf8b7"] = "<div>\n<p>Theo ghi nhận của<em> PV VietNamNe</em>t, đông đảo người dân đến tham quan không gian trưng bày, tìm hiểu lịch sử, văn hóa và đời sống Công giáo tại Việt Nam trong những ngày cận kề Giáng sinh.</p>\n<p>Nhà Truyền thống (số 6 Tôn Đức Thắng, phường Sài Gòn) được xây dựng năm 1863, hiện lưu giữ nhiều cổ vật, sách cổ, di vật của các thánh tử đạo, tượng điêu khắc và tranh nghệ thuật tôn giáo, dân gian.</p>\n</div>";

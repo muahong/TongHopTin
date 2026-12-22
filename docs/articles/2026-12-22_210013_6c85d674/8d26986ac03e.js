@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["8d26986ac03e"] = "<div> <p>Podcast tin thời sự ngày 22-12 trên Báo Sài Gòn Giải Phóng có các thông tin đáng chú ý sau: Lãnh đạo TPHCM tặng quà tết công nhân lao động; TPHCM và Hà Nội chốt lịch nghỉ Tết Đinh Mùi 2027 cho học sinh; Trải nghiệm khí tài quân sự tại Đà Nẵng; Gỡ “nút thắt” giao thông trung tâm TPHCM...</p> <div> NHÃ CHÂN (Tổng hợp) </div>  </div>";

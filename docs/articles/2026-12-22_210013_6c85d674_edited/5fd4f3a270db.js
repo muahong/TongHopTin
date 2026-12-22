@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["5fd4f3a270db"] = "<article>\n<h1>\n\t            Kinh tế toàn cầu 2026 có những dấu ấn nào đáng nhớ?            </h1>\n<p>Từ cú sốc năng lượng, thuế quan của ông Trump đến biến động giá vàng và cơn sốt AI, cùng nhìn lại hiểu biết về kinh tế thế giới 2026.</p> <p><strong>Phiên An </strong>(<em>tổng hợp</em>)</p>\n<!-- Hope -->\n<!-- End Hope -->\n</article>";
