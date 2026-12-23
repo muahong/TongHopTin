@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["5fe961461153"] = "<div>\n<p>Đáng chú ý, ngôi làng Giáng sinh dưới lòng đất thu hút người dân và du khách nhờ cách bài trí mới lạ, mang đến trải nghiệm tham quan, mua sắm ngay tại khu vực kết nối với ga Metro Nhà hát Thành phố.</p>\n<p>Không gian trang trí mở cửa miễn phí từ 10h đến 21h mỗi ngày, kéo dài đến hết ngày 3/1/2027.</p>\n</div>";

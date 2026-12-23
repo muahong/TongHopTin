@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["666b3eaf2a14"] = "<div> <p>Chủ trì phiên họp, Tổng Bí thư, Chủ tịch nước Tô Lâm thay mặt Ban Chỉ đạo yêu cầu gắn kết chặt chẽ giữa xây dựng và thi hành pháp luật, khẩn trương xử lý kết quả rà soát, đề cao trách nhiệm người đứng đầu; đổi mới mạnh mẽ tư duy, kiên quyết từ bỏ tư duy \"không quản được thì cấm\"./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

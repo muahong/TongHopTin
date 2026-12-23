@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["2798a83b640b"] = "<div> <p>Tối 22/12, tại Hà Nội, Bộ Văn hóa, Thể thao và Du lịch tổ chức khai mạc triển lãm và Lễ công bố, trao Giải thưởng “Việt Nam hạnh phúc - Happy Vietnam 2026,” với chủ đề “Việt Nam - Nguồn cảm hứng bất tận.”</p>\n<p>Sự kiện giới thiệu những tác phẩm ảnh, video phản ánh vẻ đẹp đất nước, con người Việt Nam đồng thời tôn vinh các tác giả có đóng góp trong quảng bá hình ảnh quốc gia./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
