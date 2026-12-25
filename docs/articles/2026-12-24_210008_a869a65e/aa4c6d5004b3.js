@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["aa4c6d5004b3"] = "<div> <p>Được tin nguyên Thủ tướng Vương quốc Thái Lan Chavalit Yongchaiyudh từ trần, ngày 24/12, Thủ tướng Chính phủ Lê Minh Hưng đã gửi điện chia buồn đến Thủ tướng Thái Lan Anutin Charnvirakul và Chính phủ <a href=\"https://nhandan.vn/video-chinh-phu-moi-cua-thai-lan-doi-mat-voi-nhieu-thach-thuc-post948960.html\">Thái Lan</a>.</p>  </div>";
