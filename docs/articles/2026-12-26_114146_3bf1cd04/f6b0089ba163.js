@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["f6b0089ba163"] = "<div> <p>Chiều 25/12, tại Hà Nội, Ban Chỉ đạo Trung ương về đối ngoại và hội nhập quốc tế tổ chức Phiên họp tổng kết công tác năm 2026, triển khai phương hướng, nhiệm vụ năm 2027.</p>\n<p>Tổng Bí thư, Chủ tịch nước Tô Lâm, Trưởng Ban Chỉ đạo chủ trì Phiên họp./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
