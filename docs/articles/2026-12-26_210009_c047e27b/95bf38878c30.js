@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["95bf38878c30"] = "<div> <figure>   \n</figure>\n<p>Vụ việc tiếp tục đặt ra yêu cầu bảo đảm an toàn khi vận hành thiết bị nâng tại công trình, nhất là ở khu vực giáp đường giao thông. Các đơn vị thi công cần kiểm tra thiết bị, cáp nâng và phạm vi hoạt động, đồng thời có biện pháp cảnh báo, ngăn người dân đi vào vùng nguy hiểm.</p> <div> <a href=\"https://nhandan.vn/tac-gia/nguyen-hong-quan-1830.html\" title=\"Nguyễn Hồng Quân\">Nguyễn Hồng Quân</a> </div>  </div>";

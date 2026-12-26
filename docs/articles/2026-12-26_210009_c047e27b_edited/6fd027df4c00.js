@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["6fd027df4c00"] = "<article>\n<h1>\n\t            Sân bay nào được quy hoạch kết nối với 7 tuyến cao tốc?            </h1>\n<p>Sân bay nào ở miền Bắc dự kiến được kết nối với Hà Nội, Bắc Ninh, Hưng Yên, Hải Phòng, Quảng Ninh qua 7 tuyến cao tốc?</p> <p><strong>Nguyễn Quyên</strong></p>\n<!-- Hope -->\n<!-- End Hope -->\n</article>";
