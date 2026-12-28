@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["48b29e23473d"] = "<div> <figure>   \n</figure>\n<p>Theo Hiệp hội Bất động sản Thành phố Hồ Chí Minh, toàn thị trường hiện tồn kho khoảng 137.404 căn hộ, nhà ở riêng lẻ và đất nền. Trong đó, căn hộ chung cư chiếm tỷ trọng lớn nhất với hơn 70.600 căn, trị giá gần 299.000 tỷ đồng. Hưng Yên, Hà Nội và Đà Nẵng là những địa phương có lượng căn hộ tồn kho lớn.</p> <div> <p>PV</p> </div>  </div>";
