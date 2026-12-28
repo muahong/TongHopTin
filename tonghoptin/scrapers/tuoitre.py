@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import Optional
 from datetime import datetime
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -56,7 +57,8 @@ class TuoiTreScraper(BaseScraper):
                 url = self.config.base_url + url
 
             # Skip non-article links
-            if not re.search(r"\d{8,}", url) and ".htm" not in url:
+            # Category menus also end in .htm; actual articles have a numeric ID.
+            if not re.search(r"-\d{6,}\.htm$", urlsplit(url).path):
                 continue
 
             date_el = item.select_one("span.time, span.date, time")

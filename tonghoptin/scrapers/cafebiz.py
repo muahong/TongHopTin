@@ -45,7 +45,7 @@ class CafeBizScraper(BaseScraper):
 
             if url.startswith("/"):
                 url = self.config.base_url + url
-            if not url.endswith(".chn"):
+            if not re.search(r"-\d{6,}\.chn$", url.split('?', 1)[0]):
                 continue
 
             date_el = item.select_one("span.time, .time, span.date")
