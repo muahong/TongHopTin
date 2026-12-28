@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["6e5cf8b6dc80"] = "<div> <p>Chiều 28/12, tại Quế Lâm, Quảng Tây (Trung Quốc), trong khuôn khổ Hội nghị cấp cao Mekong-Lan Thương lần thứ 5, Thủ tướng Chính phủ Lê Minh Hưng tiếp lãnh đạo Tập đoàn Cơ khí Yuchai và Tập đoàn Cảng vụ quốc tế Vịnh Bắc Bộ, thúc đẩy hợp tác sản xuất, chuyển giao công nghệ và kết nối logistics, cảng biển./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

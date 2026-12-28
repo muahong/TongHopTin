@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["40cfc8fbdfe1"] = "<div> <div> <div> <div> <span><a title=\"TIN MỚI\">TIN MỚI</a></span> <ul> </ul> </div> </div> <p>Cùng Cục Cảnh sát giao thông tìm hiểu về hành vi giao xe cho người không đủ điều kiện tham gia giao thông qua video dưới đây!</p><div><div><p>Nguồn: Cục CSGT (Bộ Công an)</p></div></div> </div> </div>";

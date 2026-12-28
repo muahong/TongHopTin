@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["3d9bef4ade1d"] = "<div> <p>Tổng Bí thư, Chủ tịch nước Tô Lâm nhấn mạnh phải đặt lợi ích quốc gia-dân tộc lên trên hết, trước hết. Tự chủ chiến lược được xây dựng qua nhiều thế hệ, bằng bản lĩnh giữ vững mục tiêu và năng lực thích ứng trước những đổi thay của thời cuộc./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

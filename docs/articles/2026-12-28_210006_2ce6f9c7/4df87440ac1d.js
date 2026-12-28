@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["4df87440ac1d"] = "<div> <figure>   \n</figure>\n<p>Việc điều chỉnh lương tối thiểu vùng theo Nghị định số 399/2026/NĐ-CP từ ngày 1/1/2027 không chỉ tác động đến tiền lương và mức đóng bảo hiểm của người lao động mà còn làm thay đổi mức hưởng trợ cấp thất nghiệp tối đa.</p> <div> <p>MAI LOAN</p> </div>  </div>";

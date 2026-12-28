@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["a5646e1d6523"] = "<div> <figure>   \n</figure>\n<p>Washington và Tel Aviv chia sẻ mục tiêu an ninh chung, nhưng dường như có khác biệt về phương thức xử lý các điểm nóng như Iran, Dải Gaza, Syria và Liban.</p>\n<p>Những thay đổi trong chính trường Mỹ, sức ép nội bộ Israel và mục tiêu giảm căng thẳng của Washington đang định hình lại quan hệ hai đồng minh, tác động trực tiếp tới cục diện Trung Đông.</p> <div> <p>BÙI ĐỨC</p> </div>  </div>";
