@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["9d6c57be5d46"] = "<div> <figure>   \n</figure>\n<p>Tại nhóm này, người dân có thể trực tiếp đăng tải hình ảnh, video clip phản ánh các hành vi vi phạm; những bất cập trong tổ chức giao thông; những hành động đẹp, cách làm hay, sáng kiến góp phần xây dựng môi trường giao thông văn minh, an toàn.</p>\n<p>Lực lượng CSGT sẽ tiếp nhận, phân loại và chuyển thông tin đến các đơn vị có thẩm quyền để xác minh, xử lý và giải quyết theo quy định.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";

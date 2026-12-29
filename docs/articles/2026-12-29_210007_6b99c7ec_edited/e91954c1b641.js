@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["e91954c1b641"] = "<div> <figure>   \n</figure>\n<p>Nhật Bản đối mặt cuộc khủng hoảng dân số ngày càng nghiêm trọng khi tỷ lệ sinh chạm đáy, kéo theo già hóa dân số, thiếu hụt lao động và sức ép lên hệ thống an sinh.</p>\n<p>Những nỗ lực khuyến sinh khó đạt hiệu quả khi người trẻ vẫn bị bủa vây bởi chi phí nuôi con, áp lực công việc, bất bình đẳng trong gia đình và xu hướng thay đổi quan niệm sống.</p> <div> <p>BÙI ĐỨC</p> </div>  </div>";

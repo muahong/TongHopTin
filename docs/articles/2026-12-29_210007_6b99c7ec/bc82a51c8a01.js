@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["bc82a51c8a01"] = "<div> <p>Nằm bên bờ Địa Trung Hải, cách thủ đô Algiers khoảng 100km về phía Tây, thành phố Cherchell, thuộc tỉnh Tipaza, là một trong những địa danh lưu giữ nhiều dấu tích lịch sử và văn hóa đặc sắc của Algeria.</p>\n<p>Không chỉ có cảnh quan ven biển bình dị, thành phố còn sở hữu một kho tàng di sản phản ánh sự giao thoa của các nền văn minh từng phát triển rực rỡ ở Bắc Phi./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["ae146402f1e8"] = "<div> <p>Sau các diễn biến căng thẳng tại Cuba, nhiều quốc gia và tổ chức quốc tế đã bày tỏ quan ngại, kêu gọi các bên kiềm chế, tránh leo thang và ưu tiên đối thoại, giải quyết bất đồng bằng biện pháp hòa bình trên cơ sở luật pháp quốc tế./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

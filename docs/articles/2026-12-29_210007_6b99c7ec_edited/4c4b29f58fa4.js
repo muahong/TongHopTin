@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["4c4b29f58fa4"] = "<div> <div> <div> <div> <span><a title=\"TIN MỚI\">TIN MỚI</a></span> <ul> </ul> </div> </div> <p>Đăng ký xe toàn trình trên Cổng Dịch vụ công được thực hiện như thế nào? Hãy cùng theo dõi video hướng dẫn chi tiết từ Phòng CSGT - CATP Hà Nội để nắm rõ các quy định, trình tự các bước và những thủ tục cần thiết khi thực hiện đăng ký xe toàn trình trên Cổng Dịch vụ công.</p><div><div><p>Nguồn: Cục CSGT, Bộ Công an</p></div></div> </div> </div>";

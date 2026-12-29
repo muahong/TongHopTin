@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["dc531ffdc661"] = "<div> <p>Sáng 29/12, tại Hà Nội, Thủ tướng Chính phủ Lê Minh Hưng dự Hội nghị toàn quốc tổng kết công tác năm 2026 và triển khai nhiệm vụ trọng tâm năm 2027 của ngành văn hóa, thông tin, thể thao và du lịch, tổ chức theo hình thức trực tiếp từ trụ sở Bộ Văn hóa, Thể thao và Du lịch, kết nối trực tuyến với các tỉnh, thành phố trên cả nước./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

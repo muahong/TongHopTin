@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["aab2c095cf0e"] = "<div> <figure>   \n</figure>\n<p>Tính đến ngày 29/12, đã có 13 tỉnh, thành phố đã thông tin hoặc chốt phương án môn thi thứ 3 trong kỳ thi tuyển sinh lớp 10 công lập gồm: Hà Nội, Hải Phòng, Thành phố Hồ Chí Minh, Đà Nẵng, Quảng Ninh, Ninh Bình, Hưng Yên, Bắc Ninh, Lạng Sơn, Nghệ An, Phú Thọ, Sơn La và Quảng Trị.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";

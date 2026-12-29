@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["c4445a51a397"] = "<div> <figure>   \n</figure>\n<p>Việc đăng ký mua và nhận sách giáo khoa tại cơ sở giáo dục hoàn toàn do cha mẹ học sinh và học sinh quyết định. Các gia đình có thể lựa chọn đăng ký mua, nhận sách tại trường hoặc mua tại cửa hàng bán lẻ. Trường hợp không có nhu cầu mua sách giáo khoa tại cơ sở giáo dục, gia đình không phải đăng ký hay giải trình lý do.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";

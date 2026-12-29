@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["fc61a6948dfc"] = "<div> <p>Sáng 29/12, tại Hà Nội, Ban Bí thư Trung ương Đảng tổ chức Hội nghị toàn quốc tổng kết công tác kiểm tra, giám sát và kỷ luật của Đảng năm 2026 và triển khai nhiệm vụ năm 2027. Tổng Bí thư, Chủ tịch nước Tô Lâm chủ trì và phát biểu chỉ đạo Hội nghị.</p>\n<p>Hội nghị được tổ chức bằng hình thức trực tiếp kết hợp trực tuyến tại các điểm cầu với gần 8.300 đại biểu./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
