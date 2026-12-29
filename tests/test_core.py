@@ -12,6 +12,7 @@ from tonghoptin.cleaning import ContentCleaner
 from tonghoptin.dedup import DedupDB, _normalize_title
 from tonghoptin.models import Article, SiteConfig
 from tonghoptin.orchestrator import CrawlOrchestrator
+from datetime import date
 from tonghoptin.scrapers.rss_base import parse_rss_pubdate
 from tonghoptin.vietnamese import (
     now_vn,
@@ -19,6 +20,19 @@ from tonghoptin.vietnamese import (
     tag_article_topics,
     score_article,
 )
+
+
+@pytest.mark.parametrize('site,extension,container', [
+    ('tuoitre','htm','box-category-item'), ('cafebiz','chn','item-news')])
+def test_listing_rejects_category_menus_but_keeps_article_ids(site,extension,container):
+    from tonghoptin.scrapers import get_scraper_class
+    domain=site+'.vn'
+    scraper=get_scraper_class(domain)(SiteConfig(site,'https://'+domain,domain=domain),None,date(2026,9,8))
+    links=[f'/thoi-su.{extension}', f'/media/the-thao.{extension}',
+           f'/ban-tin-20260908070012345.{extension}', f'/tin-cu-123456.{extension}']
+    html=''.join(f'<div class="{container}"><h3><a href="{url}">Tiêu đề bản tin hôm nay</a></h3></div>' for url in links)
+    stubs=scraper.parse_article_listing(html,'Tin tức')
+    assert [s.url for s in stubs]==['https://'+domain+url for url in links[2:]]
 
 
 def make_article(url="https://example.vn/bai-viet-1.html", title="Tiêu đề bài viết",

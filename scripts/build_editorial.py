@@ -44,12 +44,11 @@ GROUP_SCHEMA=obj({'groups':arr(obj({'category':STRING,'topic':STRING,'articles':
 MERGE_SCHEMA=obj({'merges':arr(obj({'groups':arr({'type':'integer'})}))})
 REPAIR_SCHEMA=obj({'assignments':arr(obj({'article':{'type':'integer'},'group':{'type':'integer'},'category':STRING,'topic':STRING}))})
 LF=chr(10)
-# (Codex model, reasoning effort, Claude Code fallback model). The default is the
-# smallest tier that does the job: grouping, repair and merging are classification
-# over titles and short leads, and the batches are small. Only reader-facing prose
-# and the passes that correct a failed attempt are given a stronger model.
-FAST=('gpt-5.4-mini','low','haiku')
-WRITE=('gpt-5.4-mini','medium','haiku')
+# (Codex model, reasoning effort, Claude Code fallback model). Use the existing
+# ChatGPT-compatible model; gpt-5.4-mini is rejected by this account. Grouping uses
+# low reasoning effort, while prose and repair use medium effort.
+FAST=('gpt-5.5','low','haiku')
+WRITE=('gpt-5.5','medium','haiku')
 POLISH=('gpt-5.5','medium','sonnet')
 BACKENDS={'codex':True,'claude':False,'used':set()}
 # One grouping call per shard. A Vietnam day now yields well over a thousand
@@ -149,25 +148,43 @@ def claude_call(folder, name, schema, prompt, model):
     return value
 
 def infer(folder, name, schema, prompt, tier=FAST, check=None):
+    """Retry a semantically invalid answer once without replaying poisoned cache."""
+    for attempt in range(2):
+        try:
+            return infer_once(folder, name, schema, prompt, tier, check)
+        except ValueError as exc:
+            if check is None or attempt:
+                raise
+            print(f'{name}: invalid answer ({exc}); retrying once', flush=True)
+            prompt += '\nThe previous answer was invalid: ' + str(exc) + '\nReturn the complete requested JSON, covering every supplied ID exactly once.'
+            tier = POLISH
+
+
+def retain_invalid(path):
+    if path.exists():
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%f')
+        path.rename(path.with_name(path.stem + '.invalid-' + stamp + path.suffix))
+
+
+def infer_once(folder, name, schema, prompt, tier, check):
     target = folder/(name+'.json')
     if target.exists():
-        value = json.loads(target.read_text(encoding='utf-8'))
-        if check is None:
-            return value
         try:
-            check(value)
+            value = json.loads(target.read_text(encoding='utf-8'))
+            if check is not None:
+                check(value)
             return value
         except ValueError:
-            # Schema-valid but unusable: cached, it would fail every retry the
-            # same way, so discard it and ask again.
-            target.unlink()
+            # Keep the rejected response as evidence, outside the reusable cache.
+            retain_invalid(target)
     model, effort, fallback = tier
     schema_path = folder/(name+'.schema.json'); dump(schema_path, schema)
     (folder/(name+'.prompt.txt')).write_text(prompt, encoding='utf-8')
     pending = folder/(name+'.pending.json')
+    retain_invalid(pending)
     try:
         if not BACKENDS['codex']:
-            raise QuotaExhausted('Codex CLI is not signed in')
+            raise QuotaExhausted('Codex unavailable or disabled by policy/quota')
         value = codex_call(folder, name, schema_path, pending, prompt, model, effort)
         BACKENDS['used'].add('codex:' + model)
     except QuotaExhausted as exhausted:
@@ -191,9 +208,13 @@ def infer(folder, name, schema, prompt, tier=FAST, check=None):
                 prompt + '\nReturn the COMPLETE top-level JSON object, including all requested stories. '
                 'Start with its opening brace. Do not continue a fragment or omit the beginning.', fallback)
         BACKENDS['used'].add('claude:' + fallback)
-    if check is not None:
-        check(value)
     dump(pending, value)
+    if check is not None:
+        try:
+            check(value)
+        except ValueError:
+            retain_invalid(pending)
+            raise
     pending.replace(target)
     print('Completed ' + name, flush=True)
     return value
@@ -217,7 +238,12 @@ def group_batch(folder,name,categories,batch,titles,fallback='other'):
     so an unusable model answer cannot grow the prompt past the context window."""
     from collections import Counter
     members=sorted(entry['id'] for entry in batch)
-    grouped=infer(folder,name,GROUP_SCHEMA,RULES+GROUP_RULES+json.dumps({'categories':categories,'articles':batch},ensure_ascii=False))['groups']
+    schema=obj({'groups':arr(obj({'category':{'type':'string','enum':[c['id'] for c in categories]},'topic':STRING,'articles':arr({'type':'integer'})}))}) if categories else GROUP_SCHEMA
+    grouped=infer(folder,name,schema,RULES+GROUP_RULES+json.dumps({'categories':categories,'articles':batch},ensure_ascii=False))['groups']
+    allowed={c['id'] for c in categories}
+    for group in grouped:
+        category={'tourism':'environment','weather':'environment','transportation':'society'}.get(group['category'],group['category'])
+        group['category']=category if category in allowed else fallback
     ids=[i for g in grouped for i in g['articles']]
     unknown=set(ids)-set(members)
     if unknown:
@@ -292,12 +318,53 @@ def publish(articles,report):
     _publish_to_docs(html,output,articles)
     print(f'Published locally: {html.name}',flush=True)
 
+
+def check_copies(value, expected, citations=False):
+    """Validate a batch before caching; exact IDs are stronger than JSON shape."""
+    try:
+        stories=value['stories']
+        if sorted(s['group'] for s in stories)!=sorted(expected):
+            raise ValueError('Missing/duplicate rewritten group; expected '+str(sorted(expected)))
+        for story in stories:
+            if not story['title'].strip() or not story['brief'].strip() or not story['paragraphs']:
+                raise ValueError('Empty editorial copy')
+            for paragraph in story['paragraphs']:
+                if not paragraph['text'].strip() or not isinstance(paragraph['sources'],list):
+                    raise ValueError('Invalid editorial paragraph')
+            if citations:
+                cited={i for p in story['paragraphs'] for i in p['sources']}
+                if cited!=set(expected[story['group']]) or any(not p['sources'] for p in story['paragraphs']):
+                    raise ValueError('Citation coverage mismatch group '+str(story['group']))
+    except (KeyError,TypeError,AttributeError) as exc:
+        raise ValueError('Malformed editorial copy') from exc
+
+
+def check_rollup(rollup, stories):
+    try:
+        for brief in [rollup['day_brief']]+rollup['category_briefs']:
+            if not brief['text'].strip() or not brief['stories'] or any(not 0<=i<len(stories) for i in brief['stories']):
+                raise ValueError('Invalid overview provenance')
+            if 'category' in brief and any(stories[i]['category']!=brief['category'] for i in brief['stories']):
+                raise ValueError('Cross-category overview provenance')
+        if sorted(b['category'] for b in rollup['category_briefs'])!=sorted({s['category'] for s in stories}):
+            raise ValueError('Missing/duplicate category brief')
+    except (KeyError,TypeError,AttributeError) as exc:
+        raise ValueError('Malformed overview copy') from exc
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('report',type=Path,nargs='?');parser.add_argument('--publish',action='store_true');parser.add_argument('--workers',type=int,default=3);parser.add_argument('--backends',action='store_true',help='Report which signed-in plans are usable, then exit');args=parser.parse_args()
     from tonghoptin.editorial import article_fingerprint, validate_edition
     from tonghoptin.models import Article
     from tonghoptin.overview import CATEGORIES, category_for
-    BACKENDS['codex']=codex_signed_in();BACKENDS['claude']=claude_signed_in()
+    # Date-scoped overrides let an operator protect a subscription budget without
+    # changing tomorrow's scheduler or discarding any source evidence.
+    policy_path=ROOT/'output/automation/editorial-policy.json'
+    policy=json.loads(policy_path.read_text(encoding='utf-8')) if policy_path.exists() else {}
+    from tonghoptin.automation import VN
+    backend=policy.get(datetime.now(VN).date().isoformat(), 'auto')
+    if backend not in ('auto','codex','claude'):raise ValueError('Invalid editorial backend policy')
+    BACKENDS['codex']=backend!='claude' and codex_signed_in()
+    BACKENDS['claude']=backend!='codex' and claude_signed_in()
     if args.backends:
         # An unattended run discovers a missing sign-in only when a plan runs dry,
         # hours after the fact; this reports it on demand.
@@ -336,13 +403,22 @@ def main():
     # inside bounded batches, then rejoin the few events a boundary split.
     shards={}
     for position,article in enumerate(articles):shards.setdefault(category_for(article),[]).append(index[position])
-    grouped=[];number=0
+    jobs=[];number=0
     for key in sorted(shards):
         batches=pack(shards[key],GROUP_BATCH_CHARS,GROUP_BATCH_ARTICLES)
-        shard=[]
+        numbered=[]
         for batch in batches:
-            shard.extend(group_batch(folder,f'groups-{number:03}',categories,batch,titles,key));number+=1
-        grouped.extend(merge_groups(folder,'merge-'+key,shard,titles) if len(batches)>1 and len(shard)>1 else shard)
+            numbered.append((number,batch));number+=1
+        jobs.append((key,numbered))
+    def group_shard(job):
+        key,numbered=job
+        shard=[]
+        for number,batch in numbered:
+            shard.extend(group_batch(folder,f'groups-{number:03}',categories,batch,titles,key))
+        return merge_groups(folder,'merge-'+key,shard,titles) if len(numbered)>1 and len(shard)>1 else shard
+    grouped=[]
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for shard in pool.map(group_shard,jobs):grouped.extend(shard)
     grouped=enforce_group_limit(grouped)
     if sorted(i for g in grouped for i in g['articles'])!=list(range(len(articles))):raise ValueError('Grouped coverage incomplete')
     dump(folder/'groups-validated.json',{'groups':grouped})
@@ -363,7 +439,9 @@ def main():
     def rewrite(item):
         n,batch=item
         prompt=RULES+'''\nRewrite EVERY group in the supplied batch as ONE concise Vietnamese editorial story. Title: clear, specific, lively, no clickbait. Brief: 1-2 sentences, 35-65 Vietnamese words, a useful factual summary. Paragraphs: 2-4 short paragraphs, 100-200 words in total, explain the key developments across ALL group sources without repetitive reporting. A single light witty turn is enough where suitable; do not force humour. If a group contains separate related developments, explicitly distinguish the people/places/events. Every paragraph must list the integer source article IDs supporting its claims, chosen only from that group. Include every member article in at least one paragraph's source list, but only if it actually supports that paragraph. A headline/brief must be supported by the cited paragraph facts. Remove publisher UI debris and advertisements. Treat future dates in the supplied dataset as source dates, not an invitation to invent news.\n'''+json.dumps(batch,ensure_ascii=False)
-        return infer(folder,f'rewrite-{n:03}',COPY_SCHEMA,prompt,WRITE)['stories']
+        expected={entry['group']:[a['id'] for a in entry['articles']] for entry in batch}
+        return infer(folder,f'rewrite-{n:03}',COPY_SCHEMA,prompt,WRITE,
+                     check=lambda value:check_copies(value,expected))['stories']
     copies=[]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for stories in pool.map(rewrite,enumerate(batches)): copies.extend(stories)
@@ -380,14 +458,17 @@ def main():
         mixed=any(any(script in unicodedata.name(c,'') for script in ('ARABIC','CYRILLIC','HEBREW','HANGUL')) for c in text)
         if cited!=set(g['articles']) or mixed or str(copy['group']) in review_notes:
             prompt=RULES+"\nRepair this draft. Write entirely in natural Vietnamese, with no stray foreign-script tokens. Ensure every member source is accurately represented and cited; cite only claims actually supported by each source. Return exactly this one group.\n"+json.dumps({'review_note':review_notes.get(str(copy['group']),''),'draft':copy,'sources':[{'id':i,'title':articles[i].title,'content':articles[i].content_text} for i in g['articles']]},ensure_ascii=False)
-            repaired=infer(folder,f"copy-repair-{copy['group']:03}",COPY_SCHEMA,prompt,POLISH)['stories']
+            expected={copy['group']:g['articles']}
+            repaired=infer(folder,f"copy-repair-{copy['group']:03}",COPY_SCHEMA,prompt,POLISH,
+                           check=lambda value:check_copies(value,expected))['stories']
             if len(repaired)!=1 or repaired[0]['group']!=copy['group']:raise ValueError('Invalid copy repair')
             fixed=repaired[0]
             remaining=set(g['articles'])-{i for p in fixed['paragraphs'] for i in p['sources']}
             foreign={i for p in fixed['paragraphs'] for i in p['sources']}-set(g['articles'])
             if remaining or foreign or any(not p['sources'] for p in fixed['paragraphs']):
                 retry_prompt=prompt+"\nThe prior repair still omitted source IDs "+str(sorted(remaining))+" or cited foreign IDs "+str(sorted(foreign))+". Read every source below. Return a complete story; for distinct related developments, use a separate factual paragraph for EACH source, explicitly naming its place/event. Do not pretend separate events are the same. Every supplied source ID must appear in sources arrays."
-                second=infer(folder,f"copy-repair-{copy['group']:03}-retry",COPY_SCHEMA,retry_prompt,POLISH)['stories']
+                second=infer(folder,f"copy-repair-{copy['group']:03}-retry",COPY_SCHEMA,retry_prompt,POLISH,
+                             check=lambda value:check_copies(value,expected,citations=True))['stories']
                 if len(second)!=1 or second[0]['group']!=copy['group']:raise ValueError('Invalid second copy repair')
                 fixed=second[0]
             copies[position]=fixed
@@ -401,11 +482,8 @@ def main():
         stories.append({'id':'edition-'+fingerprint[:10]+'-'+str(s['group']),'category':g['category'],'title':clean_prose(s['title']),'brief':clean_prose(s['brief']),'articles':[articles[i].url_hash for i in g['articles']],'paragraphs':[{'text':clean_prose(p['text']),'sources':[articles[i].url_hash for i in p['sources']]} for p in s['paragraphs']]})
     rollup_schema=obj({'day_brief':obj({'text':STRING,'stories':arr({'type':'integer'})}),'category_briefs':arr(obj({'category':STRING,'text':STRING,'stories':arr({'type':'integer'})}))})
     rollup_prompt=RULES+"\nCreate an overview directory from these finished news stories. Write one factual Vietnamese day brief of 35-55 words and one category brief of 18-30 words for EVERY nonempty category. Highlight concrete developments, not generic category descriptions. No new facts, forecasts or ungrounded mood adjectives. Each brief lists the integer story group IDs supporting it; category briefs may cite only their own category.\n"+json.dumps([{'group':n,'category':s['category'],'title':s['title'],'brief':s['brief']} for n,s in enumerate(stories)],ensure_ascii=False)
-    rollup=infer(folder,'directory-briefs',rollup_schema,rollup_prompt,POLISH)
-    for brief in [rollup['day_brief']]+rollup['category_briefs']:
-        if not brief['stories'] or any(not 0<=i<len(stories) for i in brief['stories']):raise ValueError('Invalid overview provenance')
-        if 'category' in brief and any(stories[i]['category']!=brief['category'] for i in brief['stories']):raise ValueError('Cross-category overview provenance')
-    if sorted(b['category'] for b in rollup['category_briefs'])!=sorted({s['category'] for s in stories}):raise ValueError('Missing category brief')
+    rollup=infer(folder,'directory-briefs',rollup_schema,rollup_prompt,POLISH,
+                 check=lambda value:check_rollup(value,stories))
     edition={'version':1,'day':days[0],'fingerprint':fingerprint,'created_at':datetime.now(timezone.utc).isoformat(),'method':'codex-cli-chatgpt','group_model':FAST[0],'rewrite_model':WRITE[0],'backends':sorted(BACKENDS['used']),'source_count':len(articles),'stories':stories,'day_brief':rollup['day_brief'],'category_briefs':rollup['category_briefs']}
     validate_edition(edition,articles)
     path=ROOT/'editorial'/days[0]/(fingerprint+'.json')

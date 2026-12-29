@@ -51,8 +51,11 @@ if (-not $InspectOnly) {
             [void]$calendar.AppendChild($daily)
             [void]$triggers.AppendChild($calendar)
         }
-        Set-TaskNode '/t:Task/t:Actions/t:Exec' 'Command' "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-        Set-TaskNode '/t:Task/t:Actions/t:Exec' 'Arguments' "-NoProfile -NonInteractive -WindowStyle Hidden -File `"$PSScriptRoot\run_scheduled.ps1`" -Trigger $trigger"
+        # pythonw has no console, so no window opens. powershell -WindowStyle Hidden
+        # still shows one when Windows Terminal is the default terminal, and
+        # conhost --headless drops the exit code RestartOnFailure needs.
+        Set-TaskNode '/t:Task/t:Actions/t:Exec' 'Command' "$projectRoot\.venv\Scripts\pythonw.exe"
+        Set-TaskNode '/t:Task/t:Actions/t:Exec' 'Arguments' "`"$PSScriptRoot\run_hidden.py`" -Trigger $trigger"
         Set-TaskNode '/t:Task/t:Actions/t:Exec' 'WorkingDirectory' $projectRoot
         Set-TaskNode '/t:Task/t:RegistrationInfo' 'Description' 'TongHopTin: morning at first logon or 09:00, evening at 21:00 UTC+7. Shared lock, resumable retries, success only after live verification. Requires signed-in Windows user and network.'
         $xml.Save((Join-Path $backupDirectory "$name-proposed.xml"))

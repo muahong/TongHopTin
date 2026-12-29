@@ -25,6 +25,18 @@ def slot_key(now, trigger):
     return now.date().isoformat() + '-' + period
 
 
+def clear_stale_git_lock(repo, max_age=600):
+    """Remove `.git/index.lock` older than max_age seconds; True if removed."""
+    lock = Path(repo)/'.git'/'index.lock'
+    try:
+        if time.time() - lock.stat().st_mtime < max_age:
+            return False
+        lock.unlink()
+        return True
+    except FileNotFoundError:
+        return False
+
+
 def save(path, value):
     temp = path.with_suffix('.tmp')
     temp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -46,14 +58,27 @@ class Pipeline:
         log = self.folder / (name + '.log')
         started = time.monotonic()
         self.state['current_step'] = name
+        self.state['step_started_at'] = datetime.now(VN).isoformat()
         self.persist()
         with log.open('ab') as stream:
             stream.write(('\n' + datetime.now(VN).isoformat() + '\n').encode())
             stream.flush()
             process = subprocess.Popen(args, cwd=cwd or self.root, env=self.env,
                                        stdout=stream, stderr=subprocess.STDOUT)
+            self.state['child_pid'] = process.pid
+            self.persist()
             try:
-                rc = process.wait(timeout=timeout)
+                while True:
+                    remaining = timeout - (time.monotonic() - started)
+                    try:
+                        rc = process.wait(timeout=max(0, min(15, remaining)))
+                        break
+                    except subprocess.TimeoutExpired:
+                        self.state['heartbeat_at'] = datetime.now(VN).isoformat()
+                        self.state['step_elapsed_seconds'] = round(time.monotonic()-started, 1)
+                        self.persist()
+                        if remaining <= 15:
+                            raise
             except subprocess.TimeoutExpired:
                 if os.name == 'nt':
                     subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'],
@@ -62,6 +87,9 @@ class Pipeline:
                     process.kill()
                 process.wait()
                 raise RuntimeError(f'{name} timed out; see {log}')
+        self.state.pop('child_pid', None)
+        self.state['step_elapsed_seconds'] = round(time.monotonic()-started, 2)
+        self.state['heartbeat_at'] = datetime.now(VN).isoformat()
         self.state.setdefault('steps', []).append({'step': name, 'returncode': rc,
              'seconds': round(time.monotonic()-started, 2), 'log': str(log)})
         self.persist()
@@ -70,6 +98,11 @@ class Pipeline:
         return rc
 
     def git_publish(self, name, cwd, paths, message):
+        # A shutdown mid-`git add` leaves index.lock behind, and git then refuses
+        # every later run. We hold the pipeline lock, so an old lock is orphaned.
+        if clear_stale_git_lock(cwd):
+            self.state.setdefault('cleared_git_locks', []).append(str(cwd))
+            self.persist()
         self.command(name+'-add', ['git', 'add', '--', *paths], cwd=cwd)
         changed = self.command(name+'-diff', ['git','diff','--cached','--quiet','--',*paths],
                                cwd=cwd, allowed=(0, 1))
@@ -142,7 +175,8 @@ class Pipeline:
             self.persist()
             self.state['live'] = verify_live(self.root, self.state['published_sha256'], commit=commit)
             self.state.update(status='success', completed_at=datetime.now(VN).isoformat())
-            self.state.pop('error', None)
+            for key in ('error', 'failed_step', 'failed_at', 'backup_error', 'interrupted_at'):
+                self.state.pop(key, None)
             self.persist()
         except Exception as exc:
             failed_step = self.state.get('current_step')
@@ -201,6 +235,16 @@ def verify_live(root, expected_hash, timeout=600, commit=None):
         time.sleep(15)
 
 
+def recover_interrupted_states(folder):
+    """Call only while owning the shared OS lock: no other pipeline can run."""
+    for path in folder.glob('*.json'):
+        state = json.loads(path.read_text(encoding='utf-8'))
+        if state.get('status') == 'running':
+            state.update(status='interrupted', error='Previous process exited before completion',
+                         interrupted_at=datetime.now(VN).isoformat())
+            save(path, state)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--trigger', choices=['morning','evening','startup','manual'], default='manual')
@@ -218,6 +262,7 @@ def main():
         return 0
     try:
         with collection_lock(folder):
+            recover_interrupted_states(folder)
             state = json.loads(state_path.read_text(encoding='utf-8')) if state_path.exists() else {
                 'slot':key,'trigger':args.trigger,'started_at':now.isoformat(),'status':'running'}
             if state['status'] == 'success':

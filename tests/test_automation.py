@@ -39,6 +39,7 @@ def test_retry_after_push_failure_does_not_recollect_or_rewrite(tmp_path, monkey
     pipeline.run()
     assert calls==['editorial','backup','push','push-ok']
     assert state['status']=='success' and state['live']['verified']
+    assert not {'error','failed_step','failed_at','backup_error'} & state.keys()
 
 
 def test_failed_editorial_preserves_evidence_and_never_pushes_site(tmp_path,monkeypatch):
@@ -170,3 +171,75 @@ def test_published_bytes_use_git_newlines_not_windows_checkout(tmp_path):
     git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','-m','fixture')
     assert (tmp_path/'docs/index.html').read_bytes()==b'first\r\nsecond\r\n'
     assert auto.published_file(tmp_path,'HEAD','index.html')==b'first\nsecond\n'
+
+
+def test_interrupted_state_recovery_preserves_resume_checkpoints(tmp_path):
+    state={'status':'running','report':'saved.json','editorial_done':True}
+    auto.save(tmp_path/'old.json',state)
+    auto.save(tmp_path/'success.json',{'status':'success'})
+    auto.save(tmp_path/'editorial-policy.json',{'2026-09-08':'claude'})
+    with auto.collection_lock(tmp_path):auto.recover_interrupted_states(tmp_path)
+    recovered=json.loads((tmp_path/'old.json').read_text())
+    assert recovered['status']=='interrupted'
+    assert recovered['report']=='saved.json' and recovered['editorial_done']
+    assert json.loads((tmp_path/'success.json').read_text())['status']=='success'
+
+
+def test_exhausted_codex_is_not_retried_for_later_batches(tmp_path,monkeypatch):
+    from scripts import build_editorial as builder
+    monkeypatch.setattr(builder,'BACKENDS',{'codex':True,'claude':True,'used':set()})
+    calls=[]
+    def exhausted(*args):
+        calls.append('codex');raise builder.QuotaExhausted('usage limit')
+    monkeypatch.setattr(builder,'codex_call',exhausted)
+    monkeypatch.setattr(builder,'claude_call',lambda *args: {'groups':[]})
+    for name in ('first','second'):
+        assert builder.infer(tmp_path,name,builder.GROUP_SCHEMA,'test')=={'groups':[]}
+    assert calls==['codex']
+
+
+def test_claude_date_policy_never_checks_codex(tmp_path,monkeypatch):
+    from scripts import build_editorial as builder
+    folder=tmp_path/'output/automation';folder.mkdir(parents=True)
+    today=datetime.now(auto.VN).date().isoformat()
+    auto.save(folder/'editorial-policy.json',{today:'claude'})
+    monkeypatch.setattr(builder,'ROOT',tmp_path)
+    monkeypatch.setattr(builder,'BACKENDS',{'codex':True,'claude':False,'used':set()})
+    monkeypatch.setattr(builder,'codex_signed_in',lambda:pytest.fail('Codex must remain unused'))
+    monkeypatch.setattr(builder,'claude_signed_in',lambda:True)
+    monkeypatch.setattr('sys.argv',['builder','--backends'])
+    assert builder.main()==0
+    assert builder.BACKENDS['codex'] is False
+
+
+def test_command_heartbeat_records_a_slow_child(tmp_path,monkeypatch):
+    class Child:
+        pid=1234
+        calls=0
+        def wait(self,timeout=None):
+            self.calls+=1
+            if self.calls==1:raise auto.subprocess.TimeoutExpired('fixture',timeout)
+            return 0
+    monkeypatch.setattr(auto.subprocess,'Popen',lambda *a,**k:Child())
+    pipeline=auto.Pipeline(tmp_path,tmp_path/'state.json',{})
+    snapshots=[]
+    original=pipeline.persist
+    def persist():
+        snapshots.append(dict(pipeline.state));original()
+    monkeypatch.setattr(pipeline,'persist',persist)
+    assert pipeline.command('slow',['fixture'],timeout=60)==0
+    assert any(s.get('child_pid')==1234 and 'heartbeat_at' in s for s in snapshots)
+    assert 'child_pid' not in pipeline.state
+    assert pipeline.state['steps'][0]['returncode']==0
+
+
+def test_stale_git_lock_is_cleared_but_fresh_lock_is_kept(tmp_path):
+    import os, time
+    lock = tmp_path/'.git'/'index.lock'
+    lock.parent.mkdir()
+    assert auto.clear_stale_git_lock(tmp_path) is False
+    lock.touch()
+    assert auto.clear_stale_git_lock(tmp_path) is False and lock.exists()
+    old = time.time() - 3600
+    os.utime(lock, (old, old))
+    assert auto.clear_stale_git_lock(tmp_path) is True and not lock.exists()

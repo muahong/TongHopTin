@@ -199,15 +199,16 @@ def test_spent_quota_without_a_second_plan_says_how_to_sign_in(tmp_path,monkeypa
     assert not (tmp_path/'groups-000.json').exists()
 
 
-def test_default_tier_is_the_cheapest_and_prose_gets_more():
+def test_default_tier_uses_supported_model_and_lower_reasoning():
     import scripts.build_editorial as builder
     import inspect
     assert inspect.signature(builder.infer).parameters['tier'].default==builder.FAST
-    assert builder.FAST==('gpt-5.4-mini','low','haiku')
+    assert builder.FAST==('gpt-5.5','low','haiku')
+    assert builder.WRITE==('gpt-5.5','medium','haiku')
     assert builder.POLISH[0]=='gpt-5.5' and builder.POLISH[1]=='medium'
     source=inspect.getsource(builder)
     # Grouping, repair and merging must not name a model at the call site.
-    assert "GROUP_SCHEMA,RULES+GROUP_RULES" in source and "'gpt-5.5',GROUP_SCHEMA" not in source
+    assert "schema,RULES+GROUP_RULES" in source and "'gpt-5.5',GROUP_SCHEMA" not in source
 
 
 def test_unauthenticated_claude_cli_is_not_a_backend(tmp_path,monkeypatch):
