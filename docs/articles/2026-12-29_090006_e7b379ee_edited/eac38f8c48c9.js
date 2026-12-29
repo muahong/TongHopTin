@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["eac38f8c48c9"] = "<div>\n<p>Tại lớp học, các chuyên gia đã trực tiếp \"cầm tay chỉ việc\", hướng dẫn từng bước để người lao động tự tin khởi đầu từ con số 0. Các học viên được hướng dẫn từ cách tạo tài khoản, làm tiếp thị liên kết (affiliate), tìm nguồn hàng đến kỹ năng quay dựng video, xây dựng kịch bản, livestream và ứng dụng <a href=\"https://vietnamnet.vn/tri-tue-nhan-tao-tag10970429637753191355.html\">trí tuệ nhân tạo</a> (AI) trong tư vấn, bán hàng.</p>\n</div>";

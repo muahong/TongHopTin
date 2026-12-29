@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["d1ee5c977a88"] = "<div> <p>Chiều 28/12 (theo giờ địa phương), hàng trăm nghìn người dân thủ đô La Habana đã đổ về Quảng trường Phản đế để phản đối cuộc tấn công của Mỹ nhằm vào một cơ sở hạ tầng vào rạng sáng cùng ngày, đồng thời bày tỏ lòng trung thành với cách mạng và quyết tâm bảo vệ Tổ quốc./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";

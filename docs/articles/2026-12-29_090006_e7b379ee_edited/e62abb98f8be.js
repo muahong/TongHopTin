@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["e62abb98f8be"] = "<div> <figure>   \n</figure>\n<p>Toàn tuyến cao tốc dài 117,5km, gồm 3 dự án thành phần. Trong đó, dự án thành phần 1 qua Khánh Hòa dài khoảng 32,7km; dự án thành phần 2 qua địa hình rừng núi Đắk Lắk dài gần 37km; dự án thành phần 3 qua tỉnh Đắk Lắk dài hơn 48km.</p> <div> <p>MAI LOAN</p> </div>  </div>";
