@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["61411511c68e"] = "<div> <figure>   \n</figure>\n<p>Trước tình trạng ô nhiễm không khí kéo dài, cơ quan chức năng khuyến cáo trẻ em, người cao tuổi, phụ nữ mang thai, người mắc bệnh hô hấp hoặc tim mạch nên hạn chế ra ngoài, giảm hoạt động mạnh và sử dụng khẩu trang đạt tiêu chuẩn khi cần thiết. Người khỏe mạnh cũng nên giảm thời gian tập luyện ngoài trời.</p> <div> <p>CAO HIẾU</p> </div>  </div>";

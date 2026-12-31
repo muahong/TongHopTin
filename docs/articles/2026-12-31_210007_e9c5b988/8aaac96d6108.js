@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["8aaac96d6108"] = "<div> <figure>   \n</figure>\n<p>Nỗ lực giảm phụ thuộc vào năng lượng Nga đang tạo ra những sức ép kinh tế và kỹ thuật đối với châu Âu, đặc biệt tại các quốc gia có hạ tầng và nguồn cung gắn chặt với Moskva.</p>\n<p>Quy mô xuất khẩu dầu mỏ, khí đốt cùng vị thế trong chuỗi cung ứng nhiên liệu hạt nhân giúp Nga tiếp tục giữ vai trò quan trọng đối với thị trường năng lượng thế giới.</p> <div> <p>BÙI ĐỨC</p> </div>  </div>";

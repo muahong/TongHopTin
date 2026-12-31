@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["35cafa39d6c8"] = "<div> <p>Lễ trao giải diễn ra trong khuôn khổ phiên cấp cao Diễn đàn Kinh tế tư nhân Việt Nam 2026, với sự tham dự của đồng chí Phạm Gia Túc, Ủy viên Bộ Chính trị, Phó Thủ tướng Thường trực Chính phủ, cùng hơn 1.000 đại biểu.</p> <p>Năm nay, 200 thương hiệu tiêu biểu được vinh danh, với tổng doanh thu hơn 956.500 tỷ đồng, đóng góp ngân sách nhà nước hơn 85.700 tỷ đồng và tạo việc làm cho hơn 404.000 lao động.</p> <figure>    </figure> <div> ĐÌNH DƯ </div>  </div>";

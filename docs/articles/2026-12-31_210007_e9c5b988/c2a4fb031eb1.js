@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["c2a4fb031eb1"] = "<article>\n<h1>\n\t            Bạn có chở con đúng cách trên ôtô?            </h1>\n<p>Các câu hỏi tình huống giúp các gia đình kiểm tra và hiểu đúng về quy định an toàn cho trẻ nhỏ trên xe ôtô.</p> <p><strong>Văn Hà</strong></p>\n<!-- Hope -->\n<!-- End Hope -->\n</article>";

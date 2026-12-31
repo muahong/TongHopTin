@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["a782f15d94cb"] = "<div> <p>Nhân dịp kỷ niệm 223 năm Quốc khánh nước Cộng hòa Haiti (1/1/1804-1/1/2027), ngày 31/12, Thủ tướng Chính phủ Lê Minh Hưng đã gửi điện mừng tới Thủ tướng Haiti Alix Didier Fils-Aimé.</p>\n<p>Cùng ngày, Bộ trưởng Ngoại giao Lê Hoài Trung đã gửi điện mừng tới Bộ trưởng Ngoại giao Haiti Raina Forbin.</p> <div> <p>P.V</p> </div>  </div>";
