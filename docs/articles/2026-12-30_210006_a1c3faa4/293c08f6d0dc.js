@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["293c08f6d0dc"] = "<div>\n<p>Việc đưa tuyến đường vào khai thác giúp kết nối trực tiếp hai công viên, tạo thuận lợi cho người dân đi bộ, vui chơi và tham quan khu vực ven sông. Trước đây, người dân muốn di chuyển từ công viên này sang công viên kia phải đi đường vòng, mất thêm thời gian và quãng đường.</p>\n</div>";

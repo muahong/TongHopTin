@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["1a5b42459ca0"] = "<div> <figure>   \n</figure>\n<p>Cục Quản lý Dược yêu cầu các cơ sở khám, chữa bệnh, trung tâm kiểm soát bệnh tật và cơ sở kinh doanh dược rà soát nhu cầu sử dụng, lượng thuốc tồn kho và khả năng cung ứng; chủ động xây dựng, triển khai kế hoạch mua sắm, dự trữ, cung ứng thuốc, tuyệt đối không để thiếu thuốc phục vụ cấp cứu, khám, chữa bệnh và phòng, chống dịch bệnh.</p> <div> <p>HƯƠNG GIANG</p> </div>  </div>";
