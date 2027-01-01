@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["8dab0da8b1e1"] = "<div> <figure>   \n</figure>\n<p>Vườn quốc gia Phong Nha - Kẻ Bàng xếp thứ 10 và là đại diện duy nhất của Việt Nam trong danh sách này. Bảng xếp hạng được xây dựng dựa trên kết quả nghiên cứu khoảng 58.500 bài đánh giá, bài viết, video và cuộc phỏng vấn bằng hơn 20 ngôn ngữ. Tham gia cung cấp thông tin có 661 nhà sáng tạo nội dung du lịch, đơn vị lữ hành và nhà báo tại 61 quốc gia.</p> <div> <p>CAO HIẾU </p> </div>  </div>";

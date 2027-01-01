@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["0cb5327293a4"] = "<div> <figure>   \n</figure>\n<p>Một trong những điểm mới nổi bật, mang ý nghĩa nhân văn sâu sắc của Nghị định là quy định cơ quan nhà nước chủ động lập hồ sơ đề nghị công nhận liệt sĩ đối với thương binh, người hưởng chính sách như thương binh có tỷ lệ tổn thương cơ thể từ 81% trở lên khi từ trần, không phụ thuộc vào nguyên nhân tử vong.</p> <div> <p>MINH TRIẾT</p> </div>  </div>";
