@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["ea052c3d8bf0"] = "<div>\n<p>Theo ghi nhận của <em>PV VietNamNet</em>, tại khu vực bến Bạch Đằng (phường Sài Gòn) và Công viên Sáng tạo (phường An Khánh), dòng người đứng kín dọc bờ sông. Đúng 0h ngày 1/1/2027, những chùm pháo hoa nhiều màu sắc nối tiếp nhau tỏa sáng, tạo nên khung cảnh lung linh, rực rỡ trong những phút đầu tiên của năm mới.</p>\n\n</div>";

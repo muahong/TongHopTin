@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["709b5b2c6bc7"] = "<div> <figure>   \n</figure>\n<p>Ngay từ sáng sớm, trên đường Vành đai 3 trên cao, hướng ra cửa ngõ phía nam Hà Nội, lượng phương tiện gia tăng, nhiều ô-tô nối đuôi nhau di chuyển chậm. Tại các lối lên đường Vành đai 3 trên cao, tình trạng ùn ứ cục bộ cũng xảy ra.</p> <div> <p>PV</p> </div>  </div>";
