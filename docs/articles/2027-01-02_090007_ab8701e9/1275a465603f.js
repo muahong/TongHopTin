@@ -1,0 +1,2 @@
+window.__ttsmArticleContent = window.__ttsmArticleContent || {};
+window.__ttsmArticleContent["1275a465603f"] = "<div> <p>Nhân dịp năm mới 2027 - năm kỷ niệm 50 năm Việt Nam gia nhập Liên hợp quốc, Đại sứ Đỗ Hùng Việt, Trưởng Phái đoàn Việt Nam tại Liên hợp quốc, chia sẻ về những kết quả nổi bật trong năm qua và các ưu tiên nhằm tiếp tục nâng cao vị thế, phát huy vai trò đóng góp của Việt Nam trên trường quốc tế./.</p> <div> <div> <span>(TTXVN/Vietnam+)</span> </div> </div>  </div>";
